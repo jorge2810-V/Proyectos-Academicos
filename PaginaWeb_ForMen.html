@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForMen – Moda Exclusiva para Varones</title>
+
+  <link rel="stylesheet" type="text/css" href="estilo4.css">
+</head>
+<body>
+  
+  <header>
+    <div class="header-content">
+      <img src="logo/logo.png" alt="Logo ForMen" class="logo">
+    </div>
+
+  <nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú de categorías" aria-expanded="false">
+          <span class="btn-icono">☰</span> Menú
+    </button>
+      <div class="categories-menu" id="categories-menu">
+        <a href="#inicio">Inicio</a>
+        <a href="colecciones.html">Colecciones</a>
+        <a href="nosotros.html">Sobre Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Iniciar Sesión</a>
+        <a href="registro.html">Registrarse</a>
+        <a href="carrito.html">🛒Carrito</a>
+      </div>
+  </nav>
+  <script src="menu.js"></script>
+  
+<div id="buscar">
+  <h2>Buscar Prendas</h2>
+  <input id="inputBuscar" type="text" placeholder="Buscar prenda...">
+  <button id="btnBuscar" class="btn">🔍</button><br>
+</div>
+
+<div id="Resultado" class="resultado">
+  <div class="resultado-contenido">
+    <span id="cerrarResultado" class="cerrar-resultado">✖</span>
+    <h3>Resultado de búsqueda</h3>
+    <div id="textoResultado" class="contenido-producto"></div>
+  </div>
+</div>
+</header>
+  <main id="inicio">
+
+  <section class="bienvenida">
+    <h2>Bienvenido a ForMen</h2>
+    <p>Explora nuestra colección de moda exclusiva para hombres con estilo. 
+       Encuentra elegancia, calidad y confianza en cada prenda.</p>
+    <section class="seccionPublicidad">
+            <div class="contenedorPublicidad">
+                <button class="btn_izquierda" aria-label="Video anterior">❮</button>
+        
+                <div class="videoPublicidad" id="sliderPublicidad">
+                    <div class="video_Div">
+                        <video autoplay muted playsinline src="Videos\video1.webm"></video>
+                        <video autoplay muted playsinline src="Videos\video2.webm"></video>
+                        <video autoplay muted playsinline src="Videos\video3.mp4"></video>
+                        <video autoplay muted playsinline src="Videos\video4.mp4"></video>
+                    </div>
+                </div>
+        
+                <button class="btn_derecha" aria-label="Siguiente video">❯</button>
+        
+                <div class="dots-container" id="dotsContainer"></div>
+            </div>
+            <script src="carrusel.js"></script>
+    </section>
+  
+      <section class="coleccion">
+        <h2>Nueva Colección Otoño - Invierno</h2>
+
+        <article class="producto-buscado"
+                 data-precio="189.00"
+                 data-categoria="sacos"
+                 data-tallas="S,M,L,XL">
+          <img src="imagenes/saco_premium.jpg" alt="Saco Clásico Premium">
+          <h3>Saco Clásico Premium</h3>
+          <p>Elegancia y estilo en cada detalle.</p>
+          <p>Tallas disponibles:<br>S,M,L,XL</p>
+          <p class="precio">S/189.00</p>
+          <button class="btn btn-secundario" onclick="verDetalles('Saco Clásico Premium', 'colecciones.html#otono-invierno')">Ver detalles</button>
+          <button class="btn" onclick="agregarAlCarrito('Saco Clásico Premium', 'S/189.00' ,'imagenes/saco_premium.jpg')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto-buscado"
+                 data-precio="79.00"
+                 data-categoria="polos"
+                 data-tallas="S,M,L">
+          <img src="imagenes/polo_casual.jpg" alt="Polo Casual">
+          <h3>Polo Casual</h3>
+          <p>Comodidad para el día a día.</p>
+          <p>Tallas disponibles:<br>S,M,L</p>
+          <p class="precio">S/79.00</p>
+          <button class="btn btn-secundario" onclick="verDetalles('Polo Casual', 'colecciones.html#casual')">Ver detalles</button>
+          <button class="btn" onclick="agregarAlCarrito('Polo Casual', 'S/79.00','imagenes/polo_casual.jpg')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto-buscado"
+                 data-precio="80.00"
+                 data-categoria="Camisas"
+                 data-tallas="S,M,L">
+          <img src="imagenes/camisa.jpg" alt="Camisa Elegante">
+          <h3>Camisa Elegante</h3>
+          <p>Comodidad para compromisos y fiestas.</p>
+          <p>Tallas disponibles:<br>S,M,L</p>
+          <p class="precio">S/80.00</p>
+          <button class="btn btn-secundario" onclick="verDetalles('Camisa Elegante', 'colecciones.html#casual')">Ver detalles</button>
+          <button class="btn" onclick="agregarAlCarrito('Polo Casual', 'S/80.00','imagenes/camisa.jpg')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto-buscado"
+                 data-precio="39.90"
+                 data-categoria="Accesorios"
+                 data-tallas="M,L,XL">
+          <img src="imagenes/correa.webp" alt="Cinturon de cuero">
+          <h3>Cinturon de cuero</h3>
+          <p>Flexible y Resistente que transmite potencia entre dos ejes.</p>
+          <p class="precio">S/39.90</p>
+          <button class="btn btn-secundario" onclick="verDetalles('Cinturon', 'colecciones.html#casual')">Ver detalles</button>
+          <button class="btn" onclick="agregarAlCarrito('Cinturon', 'S/39.90','imagenes/correa.webp')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto-buscado"
+                 data-precio="139.00"
+                 data-categoria="Accesorios"
+                 data-tallas="M,L,XL">
+          <img src="imagenes/reloj.webp" alt="reloj elegante">
+          <h3>Reloj Elegante</h3>
+          <p>Organiza tu día y viste de forma elegante</p>
+          <p class="precio">S/139.00</p>
+          <button class="btn btn-secundario" onclick="verDetalles('Reloj', 'colecciones.html#casual')">Ver detalles</button>
+          <button class="btn" onclick="agregarAlCarrito('Reloj', 'S/139.00','imagenes/reloj.webp')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto-buscado"
+                 data-precio="129.00"
+                 data-categoria="pantalones"
+                 data-tallas="M,L,XL">
+          <img src="imagenes/pantalon_chino.jpg" alt="Pantalón Chino">
+          <h3>Pantalón Chino</h3>
+          <p>Versátil y moderno, ideal para toda ocasión.</p>
+          <p>Tallas disponibles:<br>M,L,XL</p>
+          <p class="precio">S/129.00</p>
+          <button class="btn btn-secundario" onclick="verDetalles('Pantalón Chino', 'colecciones.html#formal')">Ver detalles</button>
+          <button class="btn" onclick="agregarAlCarrito('Pantalón Chino', 'S/129.00','imagenes/pantalon_chino.jpg')">Agregar al carrito</button>
+        </article>
+      </section>
+    </section>  
+ <!-- ASIDE -->
+     <aside>
+      <h4>Filtrar por</h4>
+
+      <!-- FILTRO POR TALLA -->
+      <label for="filtroTalla" style="display:block; margin-bottom:6px;">Talla</label>
+      <select id="filtroTalla" style="display:block; margin-bottom:12px;">
+        <option value="todas">Todas</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+
+      <!-- FILTRO POR PRECIO -->
+      <label for="precioMin" style="display:block; margin-bottom:6px;">Precio mínimo (S/)</label>
+      <input type="number" id="precioMin" placeholder="0" min="0" style="display:block; margin-bottom:8px;">
+
+      <label for="precioMax" style="display:block; margin-bottom:6px;">Precio máximo (S/)</label>
+      <input type="number" id="precioMax" placeholder="9999" min="0" style="display:block; margin-bottom:12px;">
+
+      <button id="aplicarFiltro" class="btn" style="margin-right:8px;">Aplicar filtros</button>
+      <button id="limpiarFiltro" class="btn btn-secundario">Limpiar filtros</button>
+
+      <hr style="margin:12px 0;">
+
+      <h4>Categorías</h4>
+      <ul id="listaCategorias">
+        <li><a href="#" class="categoria-link" data-categoria="todas">Todas</a></li>
+        <li><a href="#" class="categoria-link" data-categoria="camisas">Camisas</a></li>
+        <li><a href="#" class="categoria-link" data-categoria="polos">Polos</a></li>
+        <li><a href="#" class="categoria-link" data-categoria="pantalones">Pantalones</a></li>
+        <li><a href="#" class="categoria-link" data-categoria="sacos">Sacos</a></li>
+        <li><a href="#" class="categoria-link" data-categoria="accesorios">Accesorios</a></li>
+      </ul>
+
+      <h4>Productos Destacados</h4>
+      <div class="destacados">
+        <img src="imagenes/accesorio_cuero.png" alt="Accesorio de cuero">
+        <img src="imagenes/camisa_blanca.jpg" alt="Camisa blanca elegante">
+      </div>
+
+    </aside>
+        </main>
+  </body>
+ <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h5>Contacto</h5>
+        <p>📍 Feria Balta 258 - Chiclayo</p>
+        <p>📧 formen@gmail.pe</p>
+        <p>☎ 951478963</p>
+      </div>
+
+      <div class="footer-section">
+        <h5>Síguenos</h5>
+        <a href="https://web.facebook.com/?_rdc=1&_rdr#"><img src="imagenes/facebook-icon.jpeg" width="15" height="15" class="icon-fa">Facebook</a>|
+        <a href="https://www.instagram.com/"> <img src="imagenes/ig-icon.jpeg" width="15" height="15" class="icon-fa">Instagram</a>|
+        <a href="https://www.tiktok.com/" > <img src="imagenes/tiktok-icon.jpeg" width="15" height="15" class="icon-fa">TikTok</a>
+      </div>
+
+      <div class="footer-section">
+        <h5>Atención al Cliente</h5>
+        <p>De lunes a sábado de 9:00 a 19:00</p>
+      </div>
+    </div>
+
+    <p class="copyright">
+      © 2025 ForMen – Todos los derechos reservados
+    </p>
+  </footer>
+<script src="buscar.js"></script>
+<script src="funciones_carrito.js"></script>
+<script src="funcion_verDetalles.js"></script>
+<script src="menu.js"></script>
+<script src="filtros.js"></script>
+
+</html>

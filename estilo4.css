@@ -1,0 +1,876 @@
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  background-color: #fff;
+  color: #333;
+  box-sizing: border-box;
+}
+
+header {
+  background-color: #000;
+  color: #fff;
+  display: flex;          
+  align-items: center;    
+  justify-content: space-between;
+  gap: 2rem;              
+  padding: 10px 20px;
+  min-height: 60px;
+}
+header h1 {
+  font-family: "Playfair Display", serif;
+  margin: 0.5rem 0;
+  font-size: 2.2rem;
+}
+header p {
+  font-size: 1rem;
+  color: #666666;
+}
+.logo {
+  width: 120px;
+  height: auto;
+}
+
+.menu-btn {
+    background-color: #085979; 
+    color: white; 
+    border: none; 
+    padding: 8px 16px; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: 700; 
+    position: relative; 
+    border-radius: 4px;
+}
+
+.menu-btn:hover {
+    background-color: #276a7b; 
+}
+
+.btn-icono {
+    font-size: 19px; 
+}
+
+.categories-menu {
+    display: flex; /* Muestra los enlaces en línea */
+    list-style: none;
+    padding: 0.5rem 0;
+    margin: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: static; /* Asegura que esté en el flujo normal */
+    background-color: #000; /* Fondo del nav */
+    border: none;
+    z-index: auto;
+}
+
+.categories-menu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #ddd;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    border-bottom: none; /* Elimina la línea de borde de lista */
+    margin: 0 1rem; /* Espaciado entre elementos */
+}
+
+.categories-menu a:hover {
+    color: #b8860b;
+}
+
+/* Ocultar la clase .open en escritorio ya que categories-menu ya está visible */
+.categories-menu.open {
+    display: flex;
+}
+
+/* Estilo para el botón */
+.menu-btn {
+    display: none; 
+}
+
+nav {
+  background-color: #000;
+    border-top: 2px solid #ddd;
+    border-bottom: 2px solid #ddd;
+    text-align: center;
+    /* Eliminamos el margin-top de 50px ya que es innecesario */
+    margin-top: 0;
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+nav li {
+  margin: 0 1rem;
+}
+nav a {
+  text-decoration: none;
+  color: #ddd;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+nav a:hover {
+  color: #b8860b;
+}
+
+.icon-fa{
+  border-radius: 2cm;
+}
+/* BUSQUEDA*/
+/* === RESULTADOS === */
+/* === MODAL RESULTADO === */
+.resultado {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow-y: auto; /* Para scroll si hay muchos productos */
+  padding: 20px;
+}
+
+.resultado-contenido {
+  background: #fff;
+  padding: 20px;
+  max-width: 800px; /* Más ancho para varias fichas */
+  width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.cerrar-resultado {
+  float: right;
+  cursor: pointer;
+  font-weight: bold;
+  color: #444;
+  font-size: 1.2em;
+}
+
+/* Contenedor de productos en grid */
+.contenido-producto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Cada ficha de producto */
+.producto-buscado {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  background: #f9f9f9;
+  transition: transform 0.2s;
+}
+
+.producto-buscado:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.producto-buscado img {
+  max-width: 30%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.producto-buscado h3 {
+  margin: 5px 0;
+  font-size: 1em;
+  color: #222;
+}
+
+.producto-buscado p {
+  margin: 3px 0;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.producto-buscado p strong {
+  color: #000;
+}
+
+.producto-buscado a.btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background-color: #000;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.producto-buscado a.btn:hover {
+  background-color: #444;
+}
+
+
+/* MAIN / CONTENIDO PRINCIPAL */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 1rem;
+  gap: 1rem;
+}
+main h2,main p {
+  width: 100%; 
+}
+section {
+  flex: 2;
+}
+section h2 {
+  font-family: "Playfair Display", serif;
+  color: #1a1a1a;
+  border-bottom: 2px solid #b8860b;
+  padding-bottom: 0.3rem;
+}
+
+.img-coleccion {
+  width: 50%;
+  max-width: 400px;
+  border-radius: 10px;
+  display: block;
+  margin: 1rem auto;
+}
+
+.centrado {
+  text-align: center;
+}
+
+/* PRODUCTOS */
+.producto {
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 4px solid #b8860b;
+  text-align: center;
+}
+.producto img {
+  width: 280px;
+  border-radius: 6px;
+}
+.producto h3 {
+  font-family: "Montserrat", sans-serif;
+  color: #4a4a4a;
+}
+.producto p {
+  color: #666666;
+}
+.precio {
+  font-weight: 600;
+}
+.btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  background-color: #333333;
+}
+.btn-secundario {
+  background: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+}
+.btn-secundario:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* ASIDE */
+aside select,
+aside input[type="number"] {
+    display: block; 
+    margin-bottom: 12px;
+    width: 100%; /* Asegura que ocupen todo el ancho del aside */
+    padding: 8px;
+    border: 1px solid #ccc;
+    /* Bordes redondeados para el estilo que buscas */
+    border-radius: 6px; 
+    transition: border-color 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box; /* Importante para el padding */
+}
+
+/* Efecto al enfocar (clic) */
+aside select:focus,
+aside input[type="number"]:focus {
+    border-color: #b8860b; /* Color de acento al enfocar */
+    outline: none; /* Elimina el contorno azul por defecto */
+    box-shadow: 0 0 5px rgba(184, 134, 11, 0.3);
+}
+
+/* Estilo para los botones de aplicar/limpiar */
+aside .btn,
+aside .btn-secundario {
+    width: 48%; /* Para que queden uno al lado del otro */
+    margin-right: 4%;
+    box-sizing: border-box;
+}
+
+aside .btn-secundario {
+    margin-right: 0; /* Elimina el margen derecho del último botón */
+}
+
+aside {
+  flex: 1;
+  background-color: #f5f5f5;
+  padding: 1rem;
+  border-radius: 6px;
+}
+aside h4 {
+  font-weight: 600;
+  color: #333333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.3rem;
+}
+aside ul {
+  list-style: none;
+  padding-left: 0;
+}
+aside li {
+  color: #666666;
+  margin: 0.3rem 0;
+}
+.destacados {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+.destacados img {
+  width: 48%;
+  border-radius: 6px;
+}
+
+/* =============================
+   FOOTER
+============================= */
+footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 1rem;
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  text-align: center;
+}
+.footer-section h5 {
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+.footer-section p {
+  color: #aaaaaa;
+  font-size: 0.9rem;
+}
+footer p.copyright {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #cccccc;
+  text-align: center;
+}
+
+/* Section -Bienvenida- */
+.bienvenida {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: #f9f9f9;
+  margin-bottom: 2rem;
+}
+.bienvenida h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  color: #1a1a1a;
+}
+.bienvenida p {
+  color: #555;
+  font-family: "Montserrat", sans-serif;
+  margin-top: 0.5rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.bienvenida .banner {
+  width: 40%;
+  max-width: 700px;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
+/* Submenú */
+.subnav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  padding: 10px 0;
+  border-bottom: 2px solid #b8860b;
+}
+.subnav a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.3s;
+}
+.subnav a:hover {
+  color: #b8860b;
+}
+
+/* Seccion -Nosotros- */
+.imagen-nosotros {
+  width: 30%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+/* Contacto */
+.contacto {
+  text-align: center;
+  padding: 40px;
+  font-family: 'Montserrat', sans-serif;
+  color: #333;
+}
+.contacto h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #0a1a2a;
+}
+.contacto p {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+  color: #555;
+}
+.contacto-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+.contacto-form {
+  flex: 1 1 300px;
+  max-width: 400px;
+  text-align: left;
+}
+.contacto-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+.contacto-form input,
+.contacto-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: 'Montserrat', sans-serif;
+}
+.contacto-form button {
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.contacto-form button:hover {
+  background-color: #b8860b;
+}
+.info-contacto {
+  flex: 1 1 300px;
+  max-width: 400px;
+  text-align: left;
+}
+.info-contacto h3 {
+  color: #0a1a2a;
+  margin-top: 10px;
+}
+.imagen-contacto {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Iniciar Sesión o Registrarse */
+.login, .register {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+.login-container, .register-container {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+}
+.login-container h2, .register-container h2 {
+  font-family: 'Playfair Display', serif;
+  color: #0a1a2a;
+  margin-bottom: 10px;
+}
+.login-form, .register-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.login-form input,
+.register-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+.btn:hover {
+  background-color: #b8860b;
+}
+/* Total del carrito */
+#total {
+  font-weight: bold;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+/* ==============================
+   CARRITO DE COMPRAS
+============================== */
+#carrito-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.producto-buscado {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  gap: 15px;
+}
+
+.producto-buscado img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.producto-info {
+  flex: 1;
+}
+
+.producto-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #222;
+}
+
+.producto-info p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.producto-buscado button {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.producto-buscado button:hover {
+  background-color: #b8860b;
+}
+
+/* Total */
+#total {
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: right;
+  margin-top: 15px;
+}
+
+/* ==============================
+   RESPONSIVE CARRITO
+============================== */
+@media (max-width: 768px) {
+  .producto-buscado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .producto-buscado img {
+    width: 100%;
+    height: auto;
+    display: block; 
+    margin: 0 auto;
+  }
+
+  #total {
+    text-align: left;
+  }
+
+  .producto-buscado button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .producto-info h3 {
+    font-size: 0.95rem;
+  }
+
+  .producto-info p {
+    font-size: 0.9rem;
+  }
+}
+
+
+  /* Diseño Responsivo */
+
+  /* Tablets */
+  @media (max-width: 992px) {
+    
+    .categories-menu a {
+        padding: 12px 20px;
+        color: #fff; /* Enlaces blancos en el menú desplegable */
+        border-bottom: 1px solid #444;
+        margin: 0;
+    }
+
+    .categories-menu a:hover {
+        background-color: #b8860b; /* Fondo al pasar el mouse */
+        color: #fff;
+    }
+
+    /* Ajustar el contenedor del header para mejor visualización */
+    header {
+        justify-content: space-between;
+    }
+}
+
+  /* Móviles */
+  @media (max-width: 700px) {
+    .menu-btn {
+        display: flex; 
+        margin: 10px auto;
+        background-color: #000;
+        border: 2px solid #0a1a2a
+    }
+
+    .categories-menu {
+        display: none; 
+        flex-direction: column; 
+        position: absolute; 
+        top: 60px; 
+        left: 0;
+        width: 100%;
+        background-color: #030303; 
+        border: 1px solid #000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+    }
+
+    
+    .categories-menu.open {
+        display: flex; 
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+    }
+    .logo {
+      width: 100px;
+    }
+
+    nav ul {
+      flex-direction: column;
+      padding: 0;
+    }
+    nav li {
+      margin: 0.6rem 0;
+    }
+
+    .producto img {
+      width: 90%;
+    }
+    .contacto {
+      padding: 20px;
+    }
+    .contacto-contenido {
+      flex-direction: column;
+    }
+    .login-container, .register-container {
+      padding: 25px;
+    }
+    footer {
+      text-align: center;
+    }
+    .footer-content {
+      flex-direction: column;
+    }
+    aside .btn,
+    aside .btn-secundario {
+        width: 100%; /* Ocupan todo el ancho del ASIDE */
+        margin-right: 0; 
+        margin-bottom: 8px; /* Agrega un pequeño espacio entre ellos */
+    }
+    
+    
+  }
+
+/*Estilos de videos*/
+
+.seccionPublicidad {
+    background: linear-gradient(to bottom, #a62bac 0%, #1b263b 100%); 
+    padding: 40px 0;
+    position: relative; 
+    overflow: hidden;
+}
+
+.contenedorPublicidad {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+
+.videoPublicidad {
+    width: 100%;
+    overflow: hidden;
+}
+
+
+.video_Div {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Estilos para cada video */
+.video_Div video {
+    width: 100%; 
+    max-height: 500px; 
+    object-fit: cover; 
+    border-radius: 4px;
+    box-shadow: 0 10px 20px #0000004d; 
+    flex: 0 0 100%; 
+}
+
+.video_Div video::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+}
+
+/* Botones de navegación */
+.btn_izquierda,
+.btn_derecha {
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    background-color: #ffffffe6; 
+    color: #333;
+    border: none; 
+    padding: 15px; 
+    font-size: 24px;
+    cursor: pointer; 
+    border-radius: 20%; 
+    box-shadow: 0 5px 15px #00000033; 
+    z-index: 10; 
+}
+
+.btn_izquierda {
+    left: 20px; 
+}
+
+.btn_derecha {
+    right: 20px; 
+}
+
+.btn_izquierda:hover,
+.btn_derecha:hover {
+    background-color: #ad46cd; 
+    color: #fff; 
+    transform: translateY(-50%) scale(1.1);
+}
+
+.dots-container {
+    position: absolute; 
+    bottom: 20px; 
+    display: flex; 
+    gap: 10px;
+}
+
+.dot {
+    width: 12px; 
+    height: 12px;
+    background-color: #ffffff80; 
+    border-radius: 50%; 
+    cursor: pointer; 
+}
+
+.dot.active {
+    background-color: #ad46cd; 
+}
+
+@media (max-width: 768px) {
+    .seccionPublicidad {
+        height: 200px;
+    }
+    .contenedorPublicidad video {
+        max-height: 200px;
+    }
+}

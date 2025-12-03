@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colecciones – ForMen</title>
+  <link rel="stylesheet" href="estilo4.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <img src="logo/logo.png" alt="Logo ForMen" class="logo">
+    </div>
+  
+  <!-- NAV -->
+  <nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú de categorías" aria-expanded="false">
+          <span class="btn-icono">☰</span> Menú
+    </button>
+      <div class="categories-menu" id="categories-menu">
+        <a href="PaginaWeb_ForMen.html">Inicio</a>
+        <a href="colecciones.html">Colecciones</a>
+        <a href="nosotros.html">Sobre Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Iniciar Sesión</a>
+        <a href="registro.html">Registrarse</a>
+        <a href="carrito.html">🛒Carrito</a>
+      </div>
+  </nav>
+  <script src="menu.js"></script>
+    <!-- BÚSQUEDA -->
+      <div id="buscar" class="modal">
+        <div class="modal-contenido">
+          <h2>Buscar Prendas</h2>
+          <input type="text" placeholder="Escribe el nombre de la prenda...">
+          <button class="btn">Buscar</button><br>
+        </div>
+      </div>
+</header>
+  <!-- MAIN -->
+  <main>
+    <section id="colecciones">
+      <h2>Nuestras Colecciones</h2>
+
+      <!-- Submenú interno -->
+      <nav class="subnav">
+        <ul>
+          <li><a href="#otono-invierno">Otoño – Invierno</a></li>
+          <li><a href="#casual">Casual</a></li>
+          <li><a href="#formal">Formal</a></li>
+          <li><a href="#deportiva">Deportiva</a></li>
+        </ul>
+      </nav>
+
+      <!-- COLECCIÓN OTOÑO - INVIERNO -->
+      <article id="otono-invierno" class="coleccion">
+        <div class="centrado"> 
+        <h3>Colección Otoño – Invierno</h3>
+        <p>Prendas diseñadas para el clima frío con materiales premium y estilo sofisticado.</p>
+        <img src="imagenes/saco_premium.jpg" alt="Colección Otoño-Invierno" class="img-coleccion"><br>
+        <a href="#colecciones" class="volver">⬅ Volver al menú de colecciones</a>
+        </div>
+      </article>
+
+      <!-- COLECCIÓN CASUAL -->
+      <article id="casual" class="coleccion">
+        <div class="centrado"> 
+        <h3>Colección Casual</h3>
+        <p>Estilo relajado y moderno para tu día a día.</p>
+        <img src="imagenes/polo_casual.jpg" alt="Colección Casual" class="img-coleccion"><br>
+        <a href="#colecciones" class="volver">⬅ Volver al menú de colecciones</a>
+        </div>
+      </article>
+
+      <!-- COLECCIÓN FORMAL -->
+      <article id="formal" class="coleccion">
+        <div class="centrado"> 
+        <h3>Colección Formal</h3>
+        <p>Conquista con elegancia. Trajes y camisas que realzan tu presencia.</p>
+        <img src="imagenes/coleccion_formal.jpg" alt="Colección Formal" class="img-coleccion"><br>
+        <a href="#colecciones" class="volver">⬅ Volver al menú de colecciones</a>
+        </div>
+      </article>
+
+      <!-- COLECCIÓN DEPORTIVA -->
+      <article id="deportiva" class="coleccion">
+        <div class="centrado"> 
+        <h3>Colección Deportiva</h3>
+        <p>Comodidad y estilo en cada movimiento. Diseñada para tu ritmo diario.</p>
+        <img src="imagenes/coleccion_deportiva.jpg" alt="Colección Deportiva" class="img-coleccion"><br>
+        <a href="#colecciones" class="volver">⬅ Volver al menú de colecciones</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h5>Contacto</h5>
+        <p>📍 Feria Balta 258 – Chiclayo</p>
+        <p>📧 formen@gmail.pe</p>
+        <p>☎ 951478963</p>
+      </div>
+
+      <div class="footer-section">
+        <h5>Síguenos</h5>
+        <a href="https://web.facebook.com/?_rdc=1&_rdr#"><img src="imagenes/facebook-icon.jpeg" width="15" height="15" class="icon-fa">Facebook</a>|
+        <a href="https://www.instagram.com/"> <img src="imagenes/ig-icon.jpeg" width="15" height="15" class="icon-fa">Instagram</a>|
+        <a href="https://www.tiktok.com/" > <img src="imagenes/tiktok-icon.jpeg" width="15" height="15" class="icon-fa">TikTok</a>
+      </div>
+
+      <div class="footer-section">
+        <h5>Atención al Cliente</h5>
+        <p>De lunes a sábado de 9:00 a 19:00</p>
+      </div>
+    </div>
+
+    <p class="copyright">
+      © 2025 ForMen – Todos los derechos reservados
+    </p>
+  </footer>
+
+</body>
+</html>

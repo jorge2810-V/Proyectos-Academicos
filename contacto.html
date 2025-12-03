@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto – ForMen</title>
+  <link rel="stylesheet" href="estilo4.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <img src="logo/logo.png" alt="Logo ForMen" class="logo">
+    </div>
+  <!-- NAV -->
+  <nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú de categorías" aria-expanded="false">
+          <span class="btn-icono">☰</span> Menú
+    </button>
+      <div class="categories-menu" id="categories-menu">
+        <a href="PaginaWeb_ForMen.html">Inicio</a>
+        <a href="colecciones.html">Colecciones</a>
+        <a href="nosotros.html">Sobre Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Iniciar Sesión</a>
+        <a href="registro.html">Registrarse</a>
+        <a href="carrito.html">🛒Carrito</a>
+      </div>
+  </nav>
+  <script src="menu.js"></script>
+</header>
+  <!-- MAIN -->
+  <main>
+    <section class="contacto">
+      <h2>Contáctanos</h2>
+      <p>¿Tienes alguna duda o deseas más información sobre nuestras prendas? Escríbenos, estaremos encantados de ayudarte.</p>
+
+      <div class="contacto-contenido">
+        <!-- FORMULARIO -->
+        <form class="contacto-form" onsubmit="validarFormularioContactanos(event)">
+          <label>Nombre:</label>
+          <input type="text" name="nombre" id="nombre" placeholder="Tu nombre completo" required>
+
+          <label>Correo electrónico:</label>
+          <input type="email" name="email" id="email" placeholder="tu@correo.com" required>
+
+          <label>Mensaje:</label>
+          <textarea placeholder="Escribe tu mensaje aquí..." rows="5" required></textarea>
+
+          <button class="btn">Enviar Mensaje</button>
+        </form>
+
+        <!-- INFORMACIÓN DE CONTACTO -->
+        <div class="info-contacto">
+          <img src="logo/logo1.png" alt="Tienda ForMen" class="imagen-contacto">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h5>Contacto</h5>
+        <p>📍 Feria Balta 258 – Chiclayo</p>
+        <p>📧 formen@gmail.pe</p>
+        <p>☎ 951478963</p>
+      </div>
+
+      <div class="footer-section">
+        <h5>Síguenos</h5>
+        <a href="https://web.facebook.com/?_rdc=1&_rdr#"><img src="imagenes/facebook-icon.jpeg" width="15" height="15" class="icon-fa">Facebook</a>|
+        <a href="https://www.instagram.com/"> <img src="imagenes/ig-icon.jpeg" width="15" height="15" class="icon-fa">Instagram</a>|
+        <a href="https://www.tiktok.com/" > <img src="imagenes/tiktok-icon.jpeg" width="15" height="15" class="icon-fa">TikTok</a>
+      </div>
+
+      <div class="footer-section">
+        <h5>Atención al Cliente</h5>
+        <p>De lunes a sábado de 9:00 a 19:00</p>
+      </div>
+    </div>
+
+    <p class="copyright">
+      © 2025 ForMen – Todos los derechos reservados
+    </p>
+  </footer>
+<script src="validar_formulario.js"></script>
+</body>
+</html>
